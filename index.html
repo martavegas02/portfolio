@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marta Vegas Cuevas | Software Engineer</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --card-bg: #1e293b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--accent);
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: #7dd3fc;
+        }
+
+        /* Navegación */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 50px;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #334155;
+        }
+
+        nav .logo {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--text-main);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        /* Secciones */
+        section {
+            padding: 100px 50px 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--text-main);
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* Hero / Cabecera */
+        /* Hero / Cabecera */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-pic {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background-color: var(--accent);
+            color: var(--bg-color);
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            transition: transform 0.2s ease, background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #0ea5e9;
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* Tarjetas (Experiencia y Proyectos) */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .card .date {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* Habilidades */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid #334155;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--card-bg);
+            margin-top: 50px;
+            border-top: 1px solid #334155;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero { 
+                flex-direction: column-reverse; 
+                text-align: center;
+                justify-content: center;
+                gap: 20px;
+            }
+            .hero-image { margin-top: 60px; }
+            .profile-pic { width: 220px; height: 220px; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.2rem; }
+            nav { padding: 15px 20px; }
+            section { padding: 100px 20px 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">MVC.</div>
+        <ul>
+            <li><a href="#sobre-mi">Sobre Mí</a></li>
+            <li><a href="#experiencia">Experiencia</a></li>
+            <li><a href="#educacion">Educación</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#habilidades">Habilidades</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p>Hola, mi nombre es</p>
+            <h1>Marta Vegas Cuevas.</h1>
+            <p>Software Engineer | CRM Intern en Avanade</p>
+            <a href="mailto:martitavegas286@gmail.com" class="btn">Contactar</a>
+        </div>
+        <div class="hero-image">
+            <img src="Vegas Cuevas, Marta, Marbella (Málaga).jpg" alt="Foto de Marta Vegas" class="profile-pic">
+        </div>
+    </section>
+
+    <section id="sobre-mi">
+        <h2>Sobre Mí</h2>
+        <p>Soy estudiante de Ingeniería del Software en la Universidad de Málaga y actualmente formo parte del equipo de Avanade en el departamento de CRM. Tengo vocación por resolver problemas complejos con tecnología. Busco integrar equipos de desarrollo donde aportar mi aprendizaje acelerado y visión práctica para transformar requerimientos en soluciones de software escalables y orientadas al negocio.</p>
+    </section>
+
+    <section id="experiencia">
+        <h2>Experiencia Profesional</h2>
+        <div class="card-grid">
+            <div class="card">
+                <h3>Customer Relationship Management Intern</h3>
+                <span class="date">Prácticas Avanade | Marzo 2026 - Septiembre 2026</span>
+                <span class="date">Junior CRM Specialist | Septiembre 2026 - Actualidad</span>
+                <p>Auditoría y enriquecimiento de bases de datos en Microsoft Dynamics 365, garantizando la fiabilidad de registros. Creación de informes/dashboards visuales para analizar el comportamiento del usuario y éxito de campañas.</p>
+            </div>
+            <div class="card">
+                <h3>Entrenadora de Voleibol</h3>
+                <span class="date">Club Costa del Voley | Veranos 2022 - 2024</span>
+                <p>Gestión y liderazgo de grupos, planificación de objetivos a medio plazo y fomento del trabajo colaborativo y disciplina.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="educacion">
+        <h2>Educación y Formación Continua</h2>
+        <div class="card-grid">
+            <div class="card">
+                <h3>Grado en Ingeniería del Software</h3>
+                <span class="date">Universidad de Málaga | 2022 - Actualidad</span>
+                <p>Dominio de estructuras de datos, algoritmia y desarrollo ágil. Enfoque hacia la Inteligencia Artificial y la creación de soluciones escalables.</p>
+            </div>
+            <div class="card">
+                <h3>Evento init.g (Google)</h3>
+                <span class="date">Formación Técnica y Talleres</span>
+                <p>Formación especializada impartida por ingenieros de Google centrada en las últimas tendencias tecnológicas sobre Inteligencia Artificial y Ciberseguridad.</p>
+            </div>
+            <div class="card">
+                <h3>Idiomas</h3>
+                <br>
+                <p>🇬🇧 <strong>Inglés:</strong> Nivel B2 (Acreditado)</p>
+                <p>🇪🇸 <strong>Español:</strong> Nativo</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="proyectos">
+        <h2>Proyectos Destacados</h2>
+        <div class="card-grid">
+            <div class="card">
+                <h3>Running Analytics Hub</h3>
+                <p>Desarrollo de una aplicación interactiva para el análisis de datos deportivos y gestión del entrenamiento. Implementación de algoritmos de visualización y UI intuitiva con feedback visual en tiempo real.</p>
+                <br>
+                <a href="https://github.com/martavegas02/running-app" target="_blank">Ver en GitHub &rarr;</a>
+            </div>
+            <div class="card">
+                <h3>Malackathon 2025</h3>
+                <p>Resolución de retos técnicos basados en el análisis y procesamiento de grandes volúmenes de datos para empresas como NTT DATA, Mercedes-Benz e Indra.</p>
+            </div>
+            <div class="card">
+                <h3>Monopoly UMA</h3>
+                <p>Desarrollo del frontend interactivo del clásico juego de mesa Monopoly utilizando <strong>React</strong>. Diseño centrado en la usabilidad (UX/UI), creación de componentes reutilizables y gestión fluida del estado visual del tablero y los jugadores.</p>
+                <br>
+                <a href="https://github.com/GuilleSanzNieto/ProyectoInterfacesMonoply" target="_blank">Ver en GitHub &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="habilidades-blandas">
+        <h2>Habilidades Transversales</h2>
+        <p style="color: var(--text-muted); margin-bottom: 30px; font-size: 1.1rem;">
+            Mi perfil técnico se complementa con una sólida trayectoria laboral en atención al cliente y gestión de eventos (Mango, Mercadona, AB Lawyers, RBF). Esto me ha dotado de competencias clave para cualquier equipo de desarrollo:
+        </p>
+        <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+            <div class="card" style="text-align: center; padding: 20px;">
+                <h3 style="font-size: 1.2rem; margin-bottom: 5px;">Adaptabilidad</h3>
+                <p style="font-size: 0.95rem;">Capacidad comprobada para rendir bajo presión en entornos dinámicos y de alto volumen.</p>
+            </div>
+            <div class="card" style="text-align: center; padding: 20px;">
+                <h3 style="font-size: 1.2rem; margin-bottom: 5px;">Resolución de Problemas</h3>
+                <p style="font-size: 0.95rem;">Toma de decisiones ágil, iniciativa y comunicación asertiva ante incidencias reales.</p>
+            </div>
+            <div class="card" style="text-align: center; padding: 20px;">
+                <h3 style="font-size: 1.2rem; margin-bottom: 5px;">Trabajo en Equipo</h3>
+                <p style="font-size: 0.95rem;">Experiencia coordinando objetivos y colaborando de forma efectiva con distintos equipos.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="habilidades">
+        <h2>Stack Tecnológico</h2>
+        <div class="skills-container">
+            <div class="skill-tag">Java</div>
+            <div class="skill-tag">Python</div>
+            <div class="skill-tag">C / C++</div>
+            <div class="skill-tag">JavaScript</div>
+            <div class="skill-tag">React</div>
+            <div class="skill-tag">SQL</div>
+            <div class="skill-tag">Git & GitHub</div>
+            <div class="skill-tag">Microsoft Dynamics 365</div>
+            <div class="skill-tag">C#</div>
+            <div class="skill-tag">PowerApps</div>
+            <div class="skill-tag">Power Automate</div>
+            <div class="skill-tag">Azure</div>
+            <div class="skill-tag">DevOps</div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Diseñado y programado por Marta Vegas Cuevas</p>
+        <p>
+            <a href="https://github.com/martavegas02" target="_blank">GitHub: martavegas02</a> | 
+            <a href="mailto:martitavegas286@gmail.com">martitavegas286@gmail.com</a>
+        </p>
+    </footer>
+
+</body>
+</html>
